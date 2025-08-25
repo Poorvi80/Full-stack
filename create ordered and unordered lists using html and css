@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favourite Movies</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: rgb(34, 45, 65);
+    }
+
+    ul {
+      list-style-type: square; 
+      padding-left: 40px;
+    }
+
+    li {
+      margin: 8px 0;
+      font-size: 1.1rem;
+    }
+
+    .favourite {
+      color: #e63946; 
+      font-weight: bold;
+      background-color: rgba(230, 57, 70, 0.1); 
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .favourite::before {
+      content: "⭐ ";
+      color: gold;
+    }
+
+    li:hover {
+      color: hsl(200, 70%, 40%);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Favourite Movies</h1>
+  <ul>
+    <li>Inception</li>
+    <li>The Dark Knight</li>
+    <li class="favourite">Interstellar</li>
+    <li>Avengers: Endgame</li>
+    <li>Parasite</li>
+  </ul>
+</body>
+
+
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favourite Cities</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #f9f9f9, #dfe9f3);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    ol {
+      counter-reset: city-counter; 
+      padding-left: 0;
+      list-style: none;
+    }
+
+    li {
+      counter-increment: city-counter;
+      margin: 15px 0;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      position: relative;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    li::before {
+      content: counter(city-counter) ". ";
+      font-weight: bold;
+      color: #34495e;
+      position: absolute;
+      left: -30px;
+      top: 12px;
+    }
+
+    li:nth-child(1) {
+      background-color: rgba(231, 76, 60, 0.2);
+      border-left: 6px solid #e74c3c;
+    }
+
+    li:nth-child(2) {
+      background-color: rgba(52, 152, 219, 0.2);
+      border-left: 6px solid #3498db;
+      font-style: italic;
+    }
+
+    li:nth-child(3) {
+      background-color: rgba(46, 204, 113, 0.2);
+      border-left: 6px solid #27ae60;
+      text-transform: uppercase;
+    }
+
+    li:nth-child(4) {
+      background-color: rgba(155, 89, 182, 0.2);
+      border-left: 6px solid #8e44ad;
+      letter-spacing: 2px;
+    }
+
+    li:nth-child(5) {
+      background-color: rgba(241, 196, 15, 0.2);
+      border-left: 6px solid #f39c12;
+      font-weight: bold;
+    }
+
+    li:hover {
+      transform: translateX(10px);
+      background: hsl(200, 80%, 90%);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Top Cities I Love</h1>
+  <ol>
+    <li>Paris</li>
+    <li>Tokyo</li>
+    <li>New York</li>
+    <li>Dubai</li>
+    <li>Rome</li>
+  </ol>
+</body>
+</html>
+
