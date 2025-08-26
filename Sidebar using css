@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Sidebar (Blog / E-Commerce)</title>
+  <style>
+    :root{
+      --sidebar-w: 280px;
+      --brand: #ffcc00;
+      --ink: #0f172a;
+      --ink-2: #1f2937;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --muted: #d1d5db;
+      --ring: #60a5fa;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html,body{ height:100%; }
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:#f8fafc;
+      color:var(--ink);
+      line-height:1.5;
+    }
+
+    /* Hidden checkbox controls the off-canvas menu on mobile */
+    .nav-toggle{
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Hamburger (mobile only) */
+    .hamburger{
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--panel);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 1100;
+      user-select: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .hamburger:focus{ outline: 3px solid var(--ring); outline-offset: 2px; }
+
+    /* Sidebar */
+    .sidebar{
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      color: #fff;
+      padding: 22px 18px;
+      transform: translateX(-100%);
+      transition: transform .3s ease;
+      z-index: 1000;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .brand{
+      font-size: clamp(18px, 3.4vw, 22px);
+      font-weight: 700;
+      letter-spacing: .4px;
+      color: var(--brand);
+      text-align:center;
+      margin-bottom: 18px;
+    }
+    .tagline{
+      text-align:center;
+      font-size: 13px;
+      color: #c7d2fe;
+      margin-bottom: 22px;
+      opacity: .9;
+    }
+
+    .nav{
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav a{
+      display: block;
+      text-decoration: none;
+      color: #e5e7eb;
+      padding: 12px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav a:hover,
+    .nav a:focus{
+      background: rgba(255,255,255,.08);
+      outline: none;
+      color: #fff;
+    }
+
+    .section-title{
+      margin: 18px 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+      opacity: .9;
+    }
+
+    /* Overlay (mobile) */
+    .overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+      z-index: 900;
+    }
+
+    /* Content */
+    .content{
+      padding: 24px clamp(16px, 5vw, 40px);
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: 100dvh;
+    }
+    .content .hero{
+      display: grid;
+      gap: 10px;
+      padding: 64px 0 24px;
+    }
+    .content h1{
+      font-size: clamp(24px, 3.8vw, 36px);
+      color: var(--ink-2);
+    }
+    .content p{
+      color: #374151;
+      max-width: 70ch;
+    }
+    .card-grid{
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card{
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, .07);
+      border: 1px solid #eef2ff;
+    }
+    .card h3{ margin-bottom: 8px; font-size: 16px; }
+    .muted{ color:#6b7280; }
+
+    /* Toggle interactions: when checked, show sidebar + overlay */
+    .nav-toggle:checked ~ .sidebar{ transform: translateX(0); }
+    .nav-toggle:checked ~ .overlay{
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Desktop layout */
+    @media (min-width: 900px){
+      .hamburger{ display:none; }
+      .overlay{ display:none; }
+
+      .sidebar{
+        transform: none;
+        position: fixed;
+      }
+      .content{
+        margin-left: var(--sidebar-w);
+        padding-top: 28px;
+      }
+    }
+
+    /* Reduce motion for accessibility */
+    @media (prefers-reduced-motion: reduce){
+      .sidebar, .overlay{ transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toggle (hidden checkbox) -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true"/>
+
+  <!-- Hamburger button (mobile) -->
+  <label for="nav-toggle" class="hamburger" aria-label="Open menu">☰</label>
+
+  <!-- Sidebar -->
+  <div class="sidebar" role="navigation" aria-label="Sidebar">
+    <div class="brand">ShopEase</div>
+    <div class="tagline">Your modern e-commerce / blog</div>
+
+    <div class="section-title">Main</div>
+    <div class="nav">
+      <a href="#"> Home</a>
+      <a href="#"> Blog</a>
+      <a href="#"> Products</a>
+      <a href="#"> Featured</a>
+      <a href="#"> Orders</a>
+      <a href="#"> Contact</a>
+    </div>
+
+    <div class="section-title">Account</div>
+    <div class="nav">
+      <a href="#"> Profile</a>
+      <a href="#"> Wishlist</a>
+      <a href="#"> Settings</a>
+      <a href="#"> Logout</a>
+    </div>
+  </div>
+
+  <!-- Overlay (click to close on mobile) -->
+  <label for="nav-toggle" class="overlay" aria-hidden="true"></label>
+
+  <!-- Main content -->
+  <div class="content">
+    <div class="hero">
+      <h1>Welcome to ShopEase</h1>
+      <p>
+        This layout is fully responsive. On mobile, the sidebar slides in with an overlay.
+        On desktop, it stays fixed on the left and the content shifts to the right.
+        Change the brand to <strong>My Blog</strong> if you’re building a blog.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3> New Arrivals</h3>
+        <p class="muted">Fresh products hand-picked for you.</p>
+      </div>
+      <div class="card">
+        <h3> Latest Posts</h3>
+        <p class="muted">Trends, tips, and tutorials for your readers.</p>
+      </div>
+      <div class="card">
+        <h3> Best Sellers</h3>
+        <p class="muted">Top items customers love this week.</p>
+      </div>
+      <div class="card">
+        <h3> Categories</h3>
+        <p class="muted">Browse by tags, topics, or collections.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
